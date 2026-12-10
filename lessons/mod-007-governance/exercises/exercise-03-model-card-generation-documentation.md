@@ -655,6 +655,31 @@ def test_validation_flags_placeholder_text(card):
     assert any("placeholder" in issue for issue in issues)
 
 
+def test_markdown_renders_optional_sections_when_present(card):
+    """Group-sliced metrics, CIs, test-set size, and additional_info only
+    render when populated — the base fixture omits them, so exercise them here."""
+    card.performance_metrics.performance_by_group = {
+        "gender": {
+            "male": {"accuracy": 0.91},
+            "female": {"accuracy": 0.88},
+        },
+    }
+    card.performance_metrics.confidence_intervals = {"accuracy": (0.87, 0.93)}
+    card.performance_metrics.test_set_size = 10_000
+    card.additional_info = {"training_runtime_hours": 4.5}
+
+    md = ModelCardGenerator().generate_markdown(card)
+
+    assert "### Performance by Group" in md
+    assert "**gender**" in md
+    assert "male: accuracy: 0.9100" in md
+    assert "### Confidence Intervals" in md
+    assert "(0.8700, 0.9300)" in md
+    assert "**Test set size:** 10,000 samples" in md
+    assert "## Additional Information" in md
+    assert "**training_runtime_hours:** 4.5" in md
+
+
 def test_html_is_standalone_and_includes_card_body(card):
     html = ModelCardGenerator().generate_html(card)
     assert html.startswith("<!DOCTYPE html>")
