@@ -19,9 +19,11 @@ a good card answers:
 The governance frameworks referenced elsewhere in this module all expect this kind of
 documentation, even when they do not name the artifact itself:
 
-- The **EU AI Act** requires technical documentation for high-risk AI systems covering intended
-  purpose, training data, performance, and risk-management measures.
-  <!-- needs-research: exact Article 11 / Annex IV citation once a stable official URL is confirmed -->
+- The **EU AI Act** (Regulation (EU) 2024/1689) requires technical documentation for high-risk
+  AI systems under **Article 11**, with **Annex IV** specifying the contents: a general and
+  detailed description of the system and its development, information on data and data governance,
+  performance characteristics and validation, and the risk-management system required by
+  Article 9.
 - **NIST AI RMF 1.0** names *transparency and accountability* as trustworthy-AI characteristics and
   expects documentation to support them across the Govern / Map / Measure / Manage functions.
 - **SR 11-7** (Federal Reserve supervisory guidance on model risk management) requires each
