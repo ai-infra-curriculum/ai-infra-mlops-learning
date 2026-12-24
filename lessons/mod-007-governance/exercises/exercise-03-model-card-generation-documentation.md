@@ -36,6 +36,37 @@ produces — a hand-written card drifts immediately. In this exercise you build 
 card is a deterministic render of structured inputs, and you add validation so an incomplete card
 fails CI rather than shipping with `TODO` sections.
 
+### What makes each section useful
+
+A card that *passes validation* can still be uninformative — `"Limitations: minor"` is technically
+non-empty. The automated check in `validate_model_card` is the floor; the editorial bar is higher.
+Concrete signals to look for in each section:
+
+- **Model Details**: enough to reproduce — version, training date, and a stable artifact
+  reference (commit SHA, image digest, or registry URI). The `contact` field should be a mailbox
+  that is actually monitored, not a group alias that bounces.
+- **Intended Use**: name the *decision* the model informs (e.g. "prioritize applications for
+  manual review"), not just the *task* ("classify loan applications"). The downstream reader
+  needs to judge whether their use case matches.
+- **Out-of-Scope Uses / Warnings**: at least one concrete failure case observed in evaluation,
+  not a generic "may not generalize". Warnings are the signal to a downstream consumer that
+  a specific guardrail is required (e.g. "human review required for declined applications").
+- **Training Data**: upstream source URIs and the collection window, not "internal data".
+  `known_biases` should be specific enough that a reader could design a probing test from the
+  entry alone ("lower approval rate for rural ZIP codes" > "may contain bias").
+- **Performance by Group**: for every protected attribute listed in Fairness Analysis, there
+  should be a corresponding slice here. If a group is reviewed for fairness, it must have
+  reported numbers — a missing slice reads as "we didn't look".
+- **Fairness Analysis**: `disparate_impact_ratio` is the four-fifths rule's input — any entry
+  below 0.80 is a flag that should be mirrored in `residual_bias` and `ongoing_monitoring`,
+  not quietly tolerated.
+- **Ethical Considerations**: risks and mitigations should be paired. Every risk names what
+  could go wrong; every mitigation names who owns the control. `stakeholder_impact` should
+  include the party *most harmed* by a wrong prediction, not only the operating company.
+
+These are editorial rules, easier to enforce in code review than in automated validation.
+Treat the schema as the contract and the rubric above as the review checklist.
+
 ### Tasks
 
 1. **Model the card** with typed dataclasses (provided).
