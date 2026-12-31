@@ -74,12 +74,13 @@ reference for which card section carries which requirement — useful when a rev
 does Annex IV paragraph X live?" and you have to point at a field.
 
 - **EU AI Act Annex IV** (Regulation (EU) 2024/1689). `ModelDetails` carries the "general
-  description" and identification; `TrainingData` carries the "data and data governance" items
-  (sources, collection, preprocessing, known biases); `PerformanceMetrics` and its
-  `performance_by_group` carry the validation-and-testing results including metrics for affected
-  persons; `FairnessAnalysis` carries the discriminatory-impact assessment; `EthicalConsiderations`
-  and `IntendedUse.warnings` carry the residual-risk and human-oversight notes tied to the
-  Article 9 risk-management system. <!-- needs-research: exact Annex IV paragraph numbers per field -->
+  description" and identification (paragraph 1); `TrainingData` carries the "data and data
+  governance" items — sources, collection, preprocessing, known biases (paragraph 2(d));
+  `PerformanceMetrics` and its `performance_by_group` carry the validation-and-testing results
+  including metrics for affected persons (paragraph 2(g), with per-group accuracy covered by
+  paragraph 3); `FairnessAnalysis` carries the discriminatory-impact assessment (paragraph 2(g));
+  `EthicalConsiderations` and `IntendedUse.warnings` carry the residual-risk and human-oversight
+  notes tied to the Article 9 risk-management system (paragraph 5).
 - **NIST AI RMF 1.0**. The card is a *Govern*-function artifact that records outputs from *Map*
   (`IntendedUse`, `TrainingData` context), *Measure* (`PerformanceMetrics`, `FairnessAnalysis`),
   and *Manage* (`EthicalConsiderations.mitigation_strategies`, `FairnessAnalysis.ongoing_monitoring`).
