@@ -67,6 +67,31 @@ Concrete signals to look for in each section:
 These are editorial rules, easier to enforce in code review than in automated validation.
 Treat the schema as the contract and the rubric above as the review checklist.
 
+### How the schema maps to the cited frameworks
+
+The Background names three regimes the card is meant to satisfy. The mapping below is the quick
+reference for which card section carries which requirement — useful when a reviewer asks "where
+does Annex IV paragraph X live?" and you have to point at a field.
+
+- **EU AI Act Annex IV** (Regulation (EU) 2024/1689). `ModelDetails` carries the "general
+  description" and identification; `TrainingData` carries the "data and data governance" items
+  (sources, collection, preprocessing, known biases); `PerformanceMetrics` and its
+  `performance_by_group` carry the validation-and-testing results including metrics for affected
+  persons; `FairnessAnalysis` carries the discriminatory-impact assessment; `EthicalConsiderations`
+  and `IntendedUse.warnings` carry the residual-risk and human-oversight notes tied to the
+  Article 9 risk-management system. <!-- needs-research: exact Annex IV paragraph numbers per field -->
+- **NIST AI RMF 1.0**. The card is a *Govern*-function artifact that records outputs from *Map*
+  (`IntendedUse`, `TrainingData` context), *Measure* (`PerformanceMetrics`, `FairnessAnalysis`),
+  and *Manage* (`EthicalConsiderations.mitigation_strategies`, `FairnessAnalysis.ongoing_monitoring`).
+- **SR 11-7**. `ModelDetails` (version, artifact reference) plus `TrainingData` and
+  `PerformanceMetrics` together give an independent reviewer enough to reproduce; `IntendedUse`
+  and `EthicalConsiderations` document assumptions and limitations for the effective-challenge
+  requirement.
+
+The mapping is not one-to-one — several Annex IV items (lifecycle changes, post-market monitoring,
+declaration of conformity) are not fields on this card and belong in the broader governance
+artifacts exercises 4 and 5 build.
+
 ### Tasks
 
 1. **Model the card** with typed dataclasses (provided).
